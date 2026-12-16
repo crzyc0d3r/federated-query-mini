@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="958" height="1081" viewBox="0 0 958 1081" role="img" aria-labelledby="title description">
+  <title id="title">One query across SQLite, CSV and JSON · Architecture and data flow</title>
+  <desc id="description">Q plan scan → join → groupby → sort → limit → FederatedEngine. FederatedEngine → SQLiteSource (SQL pushdown) (scan(accounts)). FederatedEngine → CSVSource (usecols + adapter filters) (scan(orders)). FederatedEngine → JSONSource (adapter filters) (scan(products)). SQLiteSource (SQL pushdown) → FederatedEngine. CSVSource (usecols + adapter filters) → FederatedEngine. JSONSource (adapter filters) → FederatedEngine. FederatedEngine → EXPLAIN trace. FederatedEngine → Result DataFrame.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="956" height="1079" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="101" y="524.99" width="338" height="404.01" rx="17"/>
+    <rect class="panel" x="46" y="206" width="262" height="264.99" rx="17"/>
+    <rect class="panel" x="8" y="8" width="338" height="181" rx="17"/>
+    <g class="gray"><path d="M177,169.35 C177,195.48 177,227.52 177,253.45" class="edge-bg"/><path d="M177,169.35 C177,195.48 177,227.52 177,253.45" class="edge"/><polygon class="arrow" points="180.61,253.3 177,263.6 173.4,253.3"/></g>
+    <g class="gray"><path d="M288.27,306.63 C432.57,314.42 666,338.94 666,416 666,416 666,416 666,749 666,799.65 535.46,833.29 432.26,851.97" class="edge-bg"/><path d="M288.27,306.63 C432.57,314.42 666,338.94 666,416 666,416 666,416 666,749 666,799.65 535.46,833.29 432.26,851.97" class="edge"/><polygon class="arrow" points="433.18,855.47 422.41,853.71 431.93,848.37"/></g>
+    <g class="gray"><path d="M288.31,326.53 C303.53,334.42 317.25,344.95 327,359 372.03,423.87 333.53,517.56 301.66,574.41" class="edge-bg"/><path d="M288.31,326.53 C303.53,334.42 317.25,344.95 327,359 372.03,423.87 333.53,517.56 301.66,574.41" class="edge"/><polygon class="arrow" points="304.83,576.13 296.56,583.24 298.59,572.52"/></g>
+    <g class="gray"><path d="M288.15,318.1 C364.21,330.98 455.39,352.32 479,383 502.85,413.99 502.55,439.77 479,470.99 471.21,481.33 459.31,469.08 451,478.99 424.59,510.49 453.04,627.68 432,663 423.18,677.81 410.6,690.6 396.84,701.43" class="edge-bg"/><path d="M288.15,318.1 C364.21,330.98 455.39,352.32 479,383 502.85,413.99 502.55,439.77 479,470.99 471.21,481.33 459.31,469.08 451,478.99 424.59,510.49 453.04,627.68 432,663 423.18,677.81 410.6,690.6 396.84,701.43" class="edge"/><polygon class="arrow" points="399.2,704.17 388.76,707.36 394.93,698.36"/></g>
+    <g class="gray"><path d="M418.68,867.51 C577.06,860.88 851,836.73 851,749 851,416 851,416 851,416 851,360.99 497.29,326.38 302.34,311.48" class="edge-bg"/><path d="M418.68,867.51 C577.06,860.88 851,836.73 851,749 851,416 851,416 851,416 851,360.99 497.29,326.38 302.34,311.48" class="edge"/><polygon class="arrow" points="302.22,315.09 292.22,310.72 302.76,307.9"/></g>
+    <g class="gray"><path d="M282.05,586.65 C295.72,537.27 312.22,448.82 280,383 272.92,368.53 261.81,355.92 249.47,345.26" class="edge-bg"/><path d="M282.05,586.65 C295.72,537.27 312.22,448.82 280,383 272.92,368.53 261.81,355.92 249.47,345.26" class="edge"/><polygon class="arrow" points="247.25,348.1 241.45,338.85 251.75,342.46"/></g>
+    <g class="gray"><path d="M407,709.65 C505.82,665.41 638.28,584.22 597,478.99 552.47,365.47 409.14,324.86 302.22,310.5" class="edge-bg"/><path d="M407,709.65 C505.82,665.41 638.28,584.22 597,478.99 552.47,365.47 409.14,324.86 302.22,310.5" class="edge"/><polygon class="arrow" points="302.06,314.12 292.29,309.26 302.96,306.96"/></g>
+    <g class="gray"><path d="M173.76,336.29 C172.77,346.43 171.67,357.78 170.61,368.66" class="edge-bg"/><path d="M173.76,336.29 C172.77,346.43 171.67,357.78 170.61,368.66" class="edge"/><polygon class="arrow" points="174.22,368.73 169.64,378.63 167.05,368.03"/></g>
+    <g class="gray"><path d="M288.12,308.96 C492.19,321.4 906,354.24 906,416 906,416 906,416 906,872 906,966.82 613.24,988.67 437.75,993.25" class="edge-bg"/><path d="M288.12,308.96 C492.19,321.4 906,354.24 906,416 906,416 906,416 906,872 906,966.82 613.24,988.67 437.75,993.25" class="edge"/><polygon class="arrow" points="438.07,996.85 427.69,993.49 437.9,989.64"/></g>
+    <rect fill="var(--cluster)" x="132" y="12" width="90" height="34" rx="8"/><text x="177" y="34.6" class="head">Logical</text>
+    <rect fill="var(--cluster)" x="133" y="210" width="88" height="34" rx="8"/><text x="177" y="232.6" class="head">Engine</text>
+    <rect fill="var(--cluster)" x="222" y="528.99" width="96" height="34" rx="8"/><text x="270" y="551.59" class="head">Sources</text>
+    <g class="ink"><rect class="node" x="28.5" y="70" width="297" height="99" rx="14"/><circle class="well" cx="59.5" cy="119.5" r="20"/><use xlink:href="#i-doc" transform="translate(46.3,106.3) scale(.55)"/><text x="198" y="102.5" class="main">Q plan</text><text x="198" y="125.5" class="sub">scan → join → groupby →</text><text x="198" y="148.5" class="sub">sort → limit</text></g>
+    <g class="blue"><rect class="node" x="66" y="268" width="222" height="68" rx="14"/><circle class="well" cx="97" cy="302" r="20"/><use xlink:href="#i-stack" transform="translate(83.8,288.8) scale(.55)"/><text x="198" y="308" class="main">FederatedEngine</text></g>
+    <g class="green"><rect class="node" x="66" y="383" width="200" height="68" rx="14"/><circle class="well" cx="97" cy="417" r="20"/><use xlink:href="#i-bars" transform="translate(83.8,403.8) scale(.55)"/><text x="187" y="423" class="main">EXPLAIN trace</text></g>
+    <g class="green"><rect class="node" x="199.5" y="833" width="219" height="76" rx="14"/><circle class="well" cx="230.5" cy="871" r="20"/><use xlink:href="#i-db" transform="translate(217.3,857.8) scale(.55)"/><text x="330" y="865.5" class="main">SQLiteSource</text><text x="330" y="888.5" class="sub">(SQL pushdown)</text></g>
+    <g class="blue"><rect class="node" x="121.5" y="587" width="297" height="76" rx="14"/><circle class="well" cx="152.5" cy="625" r="20"/><use xlink:href="#i-filter" transform="translate(139.3,611.8) scale(.55)"/><text x="291" y="619.5" class="main">CSVSource</text><text x="291" y="642.5" class="sub">(usecols + adapter filters)</text></g>
+    <g class="blue"><rect class="node" x="204" y="710" width="210" height="76" rx="14"/><circle class="well" cx="235" cy="748" r="20"/><use xlink:href="#i-filter" transform="translate(221.8,734.8) scale(.55)"/><text x="330" y="742.5" class="main">JSONSource</text><text x="330" y="765.5" class="sub">(adapter filters)</text></g>
+    <g class="green"><rect class="node" x="194.5" y="961" width="229" height="68" rx="14"/><circle class="well" cx="225.5" cy="995" r="20"/><use xlink:href="#i-check" transform="translate(212.3,981.8) scale(.55)"/><text x="330" y="1001" class="main">Result DataFrame</text></g>
+    <g class="gray"><rect class="pill" x="670" y="610" width="136" height="30" rx="10"/><text x="738" y="630.6" class="badge">scan(accounts)</text></g>
+    <g class="gray"><rect class="pill" x="351.53" y="402" width="117" height="30" rx="10"/><text x="410.03" y="422.6" class="badge">scan(orders)</text></g>
+    <g class="gray"><rect class="pill" x="455" y="482.99" width="136" height="30" rx="10"/><text x="523" y="503.59" class="badge">scan(products)</text></g>
+  </g>
+</svg>

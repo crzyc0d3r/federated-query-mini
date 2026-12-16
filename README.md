@@ -1,4 +1,4 @@
-# federated-query-mini
+# One query across SQLite, CSV and JSON
 
 A tiny federated query engine: one logical query answered across **three
 heterogeneous sources** — a SQLite database, a CSV file, and a JSON document —
@@ -40,30 +40,7 @@ lines so the mechanics are easy to read.
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    subgraph Logical
-        P["Q plan<br/>scan → join → groupby → sort → limit"]
-    end
-    subgraph Engine
-        E[FederatedEngine]
-        X[EXPLAIN trace]
-    end
-    subgraph Sources
-        S1["SQLiteSource<br/>(SQL pushdown)"]
-        S2["CSVSource<br/>(usecols + adapter filters)"]
-        S3["JSONSource<br/>(adapter filters)"]
-    end
-    P --> E
-    E -->|"scan(accounts)"| S1
-    E -->|"scan(orders)"| S2
-    E -->|"scan(products)"| S3
-    S1 --> E
-    S2 --> E
-    S3 --> E
-    E --> X
-    E --> R[Result DataFrame]
-```
+![One query across SQLite, CSV and JSON · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
